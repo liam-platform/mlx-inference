@@ -7,7 +7,15 @@ authors = [
     { name = "Hoang Pham", email = "a2k40pbc@gmail.com" }
 ]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "safetensors",
+    "transformers",
+    "huggingface-hub",
+    "fastapi",
+    "uvicorn",
+    "pytest",
+    "mlx"
+]
 
 [build-system]
 requires = ["hatchling"]
