@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local Qwen3 checkpoint
+/models/qwen3-0.6b/
