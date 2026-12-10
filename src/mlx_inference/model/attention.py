@@ -31,6 +31,10 @@ class Attention(nn.Module):
         k = self.k_proj(x).reshape(batch, length, self.kv_heads, self.head_dim)
         v = self.v_proj(x).reshape(batch, length, self.kv_heads, self.head_dim)
 
+        q = self.rope(self.q_norm(q).transpose(0,2,1,3))
+        k = self.rope(self.k_norm(k).transpose(0, 2, 1, 3))
+        v = v.transpose(0, 2, 1, 3)
+
         out = mx.fast.scaled_dot_product_attention(
             q, k, v, scale=self.head_dim**-0.5, mask="causal"
         )
